@@ -1,0 +1,18 @@
+{
+  "name": "ai-3d-mapanything",
+  "version": "1.0.0",
+  "description": "A minimal, GPU-ready base image for building AI apps with 🤗 Diffusers, PyTorch+CUDA, Gradio/Flask, and OpenCV.",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run build-dev && docker run --name ai-3d-mapanything-server --restart unless-stopped --gpus all  -d -p 5000:5000 -v ~/.cache/huggingface:/root/.cache/huggingface -v ~/.cache/modelscope:/root/.cache/modelscope -v $(pwd):/data uaisoftwareinc/ai-3d-mapanything:latest",
+    "start-prod": "npm run build-prod && docker run --name ai-3d-mapanything-server --restart unless-stopped --gpus all  -d -p 5000:5000 -v ~/.cache/huggingface:/root/.cache/huggingface -v ~/.cache/modelscope:/root/.cache/modelscope -v $(pwd):/data uaisoftwareinc/ai-3d-mapanything:latest",
+    "build-dev": "npm run stop-remove-container && docker build  --target dev -t uaisoftwareinc/ai-3d-mapanything:latest .",
+    "build-prod": "npm run stop-remove-container && docker build  --target prod -t uaisoftwareinc/ai-3d-mapanything:latest .",
+    "stop-remove-container": "docker stop ai-3d-mapanything-server || true && docker rm ai-3d-mapanything-server || true",
+
+    "publish": "npm run build-prod && docker push uaisoftwareinc/ai-3d-mapanything:latest"
+
+  },
+  "author": "Justin  Jaro",
+  "license": "MIT"
+}
